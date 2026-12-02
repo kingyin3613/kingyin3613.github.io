@@ -358,6 +358,7 @@ a.mini__title:hover { color: var(--ink); }
 .soft__figs { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 16px; margin-top: clamp(26px, 3vw, 40px); }
 .soft__fig { margin: 0; min-width: 0; }
 .soft__fig:nth-child(1) { grid-row: span 2; }
+.soft__fig:only-child { grid-row: auto; grid-column: 1 / -1; width: min(100%, 560px); }
 .soft__fig a { display: block; border: 1px solid var(--line); background: #282a36; cursor: zoom-in; }
 .soft__fig--light a { background: #fff; }
 .soft__fig img { display: block; width: 100%; height: auto; transition: opacity .25s; }

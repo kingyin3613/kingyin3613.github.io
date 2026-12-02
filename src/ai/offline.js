@@ -32,7 +32,7 @@ const intents = [
     text: 'Three good entry points: the **X-ray plasticity preprint** for the machine-learning work, **RingsPy** for the open-source cellular geometry, and the **inter-process communication coupling** paper for multiphysics fracture. The full list is in the publication index.',
     actions: [{ name: 'show_publications', view: { ids: ['xray-plasticity-2026', 'ringspy-2023', 'ipc-coupling-2024'] } }],
   }) },
-  { re: /(career|\bcv\b|education|phd|ph\.d|degree|teach|course|background|cambridge|northwestern)/i, reply: () => ({ text: profile.summary, actions: [{ name: 'navigate_site', view: { section: 'path' } }] }) },
+  { re: /(career|\bcv\b|education|phd|ph\.d|degree|master|m\.s\.|\bms\b|illinois|uiuc|computational science|teach|course|background|cambridge|northwestern)/i, reply: () => ({ text: profile.summary, actions: [{ name: 'navigate_site', view: { section: 'path' } }] }) },
   { re: /(contact|email|reach|collaborat|hire|job)/i, reply: () => ({ text: `You can write to Hao at **${profile.emailUser}@${profile.emailDomain}**. Links to Google Scholar, GitHub and the CV are in the contact section.`, actions: [{ name: 'navigate_site', view: { section: 'contact' } }] }) },
 ];
 
