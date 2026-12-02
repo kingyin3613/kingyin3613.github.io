@@ -20,7 +20,7 @@ export function record({ compact = false } = {}) {
   lines.push('## Path');
   for (const p of path) lines.push(`- ${p.years}: ${p.role}, ${p.place}.${p.detail ? ' ' + p.detail : ''}`);
   lines.push('');
-  lines.push('## Funded projects');
+  lines.push('## Projects');
   for (const p of projects) lines.push(`- ${p.title} (${p.sponsor}, ${p.years}): ${p.points.join(' ')}`);
   lines.push('');
   lines.push('## Open-source software');

@@ -41,7 +41,7 @@ export const chapters = [
       { text: 'NSF CMMI-1762757: multiscale modelling and experiments on mass timber' },
     ],
     summary:
-      'PhD work at Northwestern University (2018–2023, advisor Gianluca Cusatis) under NSF CMMI-1762757. RingsPy (JOSS 2023, open source, now v2.2.0 on PyPI and conda-forge) generates Voronoi meshes of cellular solids with radial growth patterns, including hardwood vessels and rays, eccentric and spiral-grained stems, arbitrary outlines and reconstruction from CT scans; the page shows it in a RingsPy card just after this chapter. A generalized formulation for geometrically curved and twisted 3D Timoshenko beams with isogeometric analysis (J. Appl. Mech. 2022) represents cell walls with irregular cruciform cross-sections. The connector–beam lattice (CBL) model for wood combines these beams with nonlinear connector elements (smeared-crack and cohesive laws), implemented as Abaqus UEL/VUEL subroutines for implicit and explicit analysis, optimized for more than 10 million elements with element sizes of 10–100 microns. Validated with experiments by collaborators at the University of Maine on orthotropic elasticity and growth-ring-oriented fracture. He also built an end-to-end Python workflow for material modelling, structural analysis and post-processing of timber.',
+      'PhD in Theoretical and Applied Mechanics at Northwestern University (2018–2023, advisor Gianluca Cusatis) under NSF CMMI-1762757. RingsPy (JOSS 2023, open source, now v2.2.0 on PyPI and conda-forge) generates Voronoi meshes of cellular solids with radial growth patterns, including hardwood vessels and rays, eccentric and spiral-grained stems, arbitrary outlines and reconstruction from CT scans; the page shows it in a RingsPy card just after this chapter. A generalized formulation for geometrically curved and twisted 3D Timoshenko beams with isogeometric analysis (J. Appl. Mech. 2022) represents cell walls with irregular cruciform cross-sections. The connector–beam lattice (CBL) model for wood combines these beams with nonlinear connector elements (smeared-crack and cohesive laws), implemented as Abaqus UEL/VUEL subroutines for implicit and explicit analysis, optimized for more than 10 million elements with element sizes of 10–100 microns. Validated with experiments by collaborators at the University of Maine on orthotropic elasticity and growth-ring-oriented fracture. He also built an end-to-end Python workflow for material modelling, structural analysis and post-processing of timber.',
     scene: 'A cross-section of wood: Voronoi cells growing in annual rings, earlywood and latewood.',
   },
   {
@@ -89,13 +89,13 @@ export const chapters = [
   {
     id: 'light',
     title: 'Light',
-    era: '2024 – now',
+    era: '2024 – 2026',
     state: 'light',
     accent: '#8db8ff',
     tint: '#0a0e18',
     lede: 'To learn a law, you first have to see it.',
     paras: [
-      'Models are only as honest as the measurements that test them. Working with Vikram Deshpande in the Cambridge Solid Mechanics Group, I measure stress inside metals without cutting them open. Energy-dispersive X-ray diffraction reads the spacing between crystal planes — a strain gauge built into the atoms — while digital image correlation follows the surface.',
+      'Models are only as honest as the measurements that test them. Working with Vikram Deshpande in the Cambridge Solid Mechanics Group, I measured stress inside metals without cutting them open. Energy-dispersive X-ray diffraction reads the spacing between crystal planes — a strain gauge built into the atoms — while digital image correlation follows the surface.',
       'Together they turn one specimen into thousands of stress–strain histories, in situ and non-destructively, for titanium alloys made by 3D printing and by rolling, for Ti-6242 and for Al 7075. The same eye for interfaces now reaches solid-state batteries, where deposits of impurities cost electrodes their contact.',
     ],
     notes: [
@@ -104,7 +104,7 @@ export const chapters = [
       { text: 'Contact loss in all-solid-state Li-ion batteries', ref: 'joule-2026' },
     ],
     summary:
-      'At Cambridge (since July 2024) on a DARPA-funded project, Hao developed an in-situ, non-destructive full-field stress–strain measurement framework combining energy-dispersive X-ray diffraction (EDXRD) with digital image correlation (DIC), and characterised additively manufactured Ti-6Al-4V, rolled Ti-6Al-4V, Ti-6242 and Al 7075. Related: democratising lab-based EDXRD (in preparation) and contact loss in all-solid-state Li-ion batteries via deposition of impurities (Joule 2026).',
+      'At Cambridge (Research Associate, July 2024 – June 2026) on a DARPA-funded project, Hao developed an in-situ, non-destructive full-field stress–strain measurement framework combining energy-dispersive X-ray diffraction (EDXRD) with digital image correlation (DIC), and characterised additively manufactured Ti-6Al-4V, rolled Ti-6Al-4V, Ti-6242 and Al 7075. Related: democratising lab-based EDXRD (in preparation) and contact loss in all-solid-state Li-ion batteries via deposition of impurities (Joule 2026).',
     scene: 'The lattice becomes Debye–Scherrer diffraction rings of titanium; as strain grows the rings stretch into ellipses and the energy spectrum shifts.',
   },
   {
@@ -131,7 +131,7 @@ export const chapters = [
   {
     id: 'laws',
     title: 'Laws',
-    era: '2024 – now',
+    era: '2024 – 2026',
     state: 'laws',
     accent: '#ffd27c',
     tint: '#14110a',
@@ -146,8 +146,29 @@ export const chapters = [
       { text: 'Ti-6Al-4V, Ti-6242 and Al 7075, funded by DARPA' },
     ],
     summary:
-      'Scientific machine learning for constitutive modelling: a recurrent neural operator (RNO) framework that learns elastoplastic constitutive laws from noisy experimental data under realistic loading. Preprint (MechanicsArXiv, posted August 2026): Learning metal plasticity constitutive models via laboratory-based X-ray measurements — a lab-scale platform combining EDXRD with optical DIC measures local multiaxial stress–strain responses from a single geometrically complex specimen, and the data train a mechanics-constrained neural operator that reconstructs complex yield surfaces including tension–compression asymmetry and multiaxial strain hardening, framed as a scalable pipeline linking experimentation, data generation and transfer learning.',
+      'Scientific machine learning for constitutive modelling: a recurrent neural operator (RNO) framework that learns elastoplastic constitutive laws from noisy experimental data under realistic loading. Preprint (MechanicsArXiv, posted August 2026): Learning metal plasticity constitutive models via laboratory-based X-ray measurements — a lab-scale platform combining EDXRD with optical DIC measures local multiaxial stress–strain responses from a single geometrically complex specimen, and the data train a mechanics-constrained neural operator that reconstructs complex yield surfaces including tension–compression asymmetry and multiaxial strain hardening, framed as a scalable pipeline linking experimentation, data generation and transfer learning. The RNO is pretrained on large-scale synthetic data and fine-tuned on experimental data, with mechanics-based priors built into the constitutive network, and the work explored coupling PyTorch constitutive models with FEM solvers in a closed loop linking experiments, data generation, model training, material prediction and experimental design. Applied to additively manufactured and rolled Ti-6Al-4V and Al 7075; a first-author manuscript (Combined local stress and strain measurements enable machine learning of metal plasticity constitutive models) is under review at Science (2026).',
     scene: 'The lattice becomes an unrolled recurrent network whose hidden state carries memory through time, above a stress–strain hysteresis loop fitted through noisy data.',
+  },
+  {
+    id: 'fields',
+    title: 'Fields',
+    era: '2026 – now',
+    state: 'fields',
+    accent: '#b9f27c',
+    tint: '#0b120a',
+    lede: 'The same operators, a different physics.',
+    paras: [
+      'After Cambridge I spent a summer at Hitachi Energy in Beijing on an eco-friendly 800 kV circuit breaker: strength of cast and welded aluminium pressure vessels, multibody dynamics of the drive train, stress waves running through bolted joints. Then the question changed from how solids deform to how fields fill space.',
+      'At Beijing Techseed Technology I now teach neural operators the magnetic field of transformers and inductors: from geometry, materials and excitation to the full 3D field, fast enough for inductance on demand and for inverse design. Beside them I build the solver that teaches them, a finite-integration electromagnetic code on nonuniform grids.',
+    ],
+    notes: [
+      { text: 'Geometry-general EM surrogates and neural operators (FNO, GINO), Techseed' },
+      { text: 'A high-performance FIT electromagnetic solver, coupled with AI surrogates' },
+      { text: 'Eco-friendly 800 kV circuit breaker, Hitachi Energy' },
+    ],
+    summary:
+      'Since October 2026 Hao is an AI Algorithm Scientist at Beijing Techseed Technology Co., Ltd. Project 1, geometry-general electromagnetic surrogates and neural operators: operator mappings from geometry, material distributions and excitations to 3D magnetic fields (B, H) of transformers and inductors, for rapid inductance evaluation and inverse design; FNO and GINO models, unified geometry and material representations in a fixed 3D air-enclosed domain, multiscale graph learning and hybrid global–local architectures; physical-consistency constraints, nonlocal losses and local field corrections at material interfaces and high-gradient regions, validated on held-out structures; automated parametric Ansys Maxwell simulation, full-field data extraction and PyTorch training pipelines across product families. Project 2, high-performance electromagnetic solver R&D: 3D solvers based on the finite integration technique (FIT) with nonuniform grids and numerical acceleration, integrated with AI surrogates. Before that (July–September 2026) he was an R&D Engineer at Hitachi Energy, North Asia R&D Center, on an eco-friendly 800 kV circuit breaker: mechanical design, strength and load-capacity analyses of cast and welded aluminium pressure vessels, Adams multibody dynamics of interrupter drive trains and switching mechanisms, and verification of explicit FEM bolt pretension and stress-wave propagation in multimaterial structures. The page shows a Techseed card just after this chapter.',
+    scene: 'A shell-type inductor in cross-section: an E-core, copper windings carrying alternating current, and magnetic flux loops rising through the centre leg and returning down the outer legs, over the nonuniform grid of a finite-integration solver. As the visitor scrolls, a coarse voxel prediction of the field resolves into the full field lines, as a neural operator surrogate would.',
   },
   {
     id: 'ask',
@@ -171,7 +192,7 @@ export const chapterIds = chapters.map((c) => c.id);
 // Extra navigation targets that are not narrative chapters.
 export const sections = [
   { id: 'top', title: 'Beginning' },
-  ...chapters.flatMap((c) => (c.id === 'cells' ? [{ id: c.id, title: c.title }, { id: 'ringspy', title: 'RingsPy' }] : [{ id: c.id, title: c.title }])),
+  ...chapters.flatMap((c) => (c.id === 'cells' ? [{ id: c.id, title: c.title }, { id: 'ringspy', title: 'RingsPy' }] : c.id === 'fields' ? [{ id: c.id, title: c.title }, { id: 'techseed', title: 'Techseed' }] : [{ id: c.id, title: c.title }])),
   { id: 'lab', title: 'Learning lab' },
   { id: 'publications', title: 'Publications' },
   { id: 'path', title: 'Path' },

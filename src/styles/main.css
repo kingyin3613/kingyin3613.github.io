@@ -330,6 +330,44 @@ a.mini__title:hover { color: var(--ink); }
 .lens__body p { margin: 0 0 0.6em; }
 .lens__foot { margin-top: 10px; }
 
+/* ------------------------------------------------------------------ Techseed card */
+.ts__org { margin: -2px 0 12px; color: var(--ink-3); font: 520 14px/1.3 var(--ui); letter-spacing: 0.01em; }
+.ts__flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 30px; padding: 0; list-style: none; counter-reset: none; border: 1px solid var(--line); }
+.ts__step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 14px 16px; border-right: 1px solid var(--line); min-width: 0; }
+.ts__step:last-child { border-right: 0; }
+.ts__step:not(:last-child)::after { content: ''; position: absolute; right: -5px; top: 50%; width: 9px; height: 9px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); background: rgba(13, 12, 10, 0.94); transform: translateY(-50%) rotate(45deg); z-index: 1; }
+.ts__k { color: var(--ink); font: 640 14.5px/1.1 var(--ui); font-stretch: 108%; }
+.ts__v { color: var(--ink-3); font: 470 12.5px/1.35 var(--ui); }
+.ts__step--op { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.ts__step--op .ts__k { color: var(--accent); }
+.ts__lede { max-width: 68ch; margin: 0 0 28px; color: var(--ink-2); text-wrap: pretty; }
+.ts__projs { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 34px); margin: 0 0 26px; }
+.ts__proj { border-top: 1px solid var(--accent); padding-top: 14px; }
+.ts__num { margin: 0 0 6px; color: var(--accent); font: 620 12px/1 var(--ui); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
+.ts__ptitle { margin: 0 0 12px; color: var(--ink); font: 600 clamp(19px, 0.8vw + 12px, 23px)/1.2 var(--display); letter-spacing: -0.01em; }
+.ts__proj ul { margin: 0; padding: 0; list-style: none; }
+.ts__proj li { position: relative; padding: 7px 0 7px 16px; border-bottom: 1px solid var(--line); font: 470 14.5px/1.45 var(--ui); color: var(--ink-2); }
+.ts__proj li::before { content: ''; position: absolute; left: 0; top: 15px; width: 6px; height: 6px; border: 1px solid var(--accent); border-radius: 50%; }
+.ts__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.ts__tags li { padding: 6px 10px; border: 1px solid var(--line-2); border-radius: 3px; color: var(--ink-2); font: 540 12.5px/1 var(--ui); }
+.ts__before { margin: 0; padding-top: 16px; border-top: 1px dashed var(--line-2); color: var(--ink-3); font: 470 13.5px/1.5 var(--ui); max-width: 90ch; }
+@media (max-width: 1000px) {
+  .ts__flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ts__step:nth-child(3) { border-right: 0; }
+  .ts__step:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+  .ts__step:nth-child(3)::after { display: none; }
+  .ts__projs { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .ts__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ts__step { border-bottom: 1px solid var(--line); }
+  .ts__step:nth-child(3) { border-right: 1px solid var(--line); }
+  .ts__step:nth-child(3)::after { display: block; }
+  .ts__step:nth-child(even) { border-right: 0; }
+  .ts__step:nth-child(even)::after { display: none; }
+  .ts__step:nth-last-child(-n+2) { border-bottom: 0; }
+}
+
 /* ------------------------------------------------------------------ software (RingsPy) */
 .soft { position: relative; padding: 14vh var(--gutter) 18vh; }
 .soft__inner { max-width: 1180px; padding: clamp(22px, 2.6vw, 40px); background: rgba(13, 12, 10, 0.94); border: 1px solid var(--line); backdrop-filter: blur(6px); }

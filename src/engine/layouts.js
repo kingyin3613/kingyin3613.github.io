@@ -492,3 +492,149 @@ export function buildCareer(rand, budget) {
   }
   return { slots: Float32Array.from(slots), ringOf: Int16Array.from(ringOf), edges: Uint32Array.from(edges), radii, years: [ya, yb] };
 }
+
+// ---------------------------------------------------------------- fields
+// A shell-type inductor in cross-section: an E-core, two winding bundles with
+// opposite currents, closed flux loops through the centre leg and back down
+// the outer legs, leakage loops around the windings, and the nonuniform
+// finite-integration grid of the air-enclosed domain behind it.
+export function buildFields(rand, budget) {
+  const slots = [];
+  const role = []; // 0 flux, 1 leakage, 2 winding (+), 3 winding (-), 4 core, 5 grid
+  const along = []; // arc fraction along a loop (flux and leakage)
+  const fieldEdges = []; // a, b, phase
+  const coreEdges = [];
+  const gridEdges = [];
+  const add = (x, y, r, s = 0) => { slots.push(x, y); role.push(r); along.push(s); return slots.length / 2 - 1; };
+
+  // core outline: outer frame and the two windows of an E-core
+  const core = { ox: 0.62, oy: 0.7, wx0: 0.1, wx1: 0.42, wy: 0.5 };
+  const rect = (x0, y0, x1, y1, h) => {
+    const pts = [];
+    const side = (ax, ay, bx, by) => {
+      const n = Math.max(2, Math.round(Math.hypot(bx - ax, by - ay) / h));
+      for (let k = 0; k < n; k++) pts.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]);
+    };
+    side(x0, y0, x1, y0); side(x1, y0, x1, y1); side(x1, y1, x0, y1); side(x0, y1, x0, y0);
+    const start = slots.length / 2;
+    for (const [x, y] of pts) add(x, y, 4);
+    for (let k = 0; k < pts.length; k++) coreEdges.push(start + k, start + ((k + 1) % pts.length));
+  };
+  const hCore = 0.045;
+  rect(-core.ox, -core.oy, core.ox, core.oy, hCore);
+  rect(-core.wx1, -core.wy, -core.wx0, core.wy, hCore);
+  rect(core.wx0, -core.wy, core.wx1, core.wy, hCore);
+
+  // windings: hex-packed conductors filling each window
+  const wires = [];
+  for (const sgn of [-1, 1]) {
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 3; c++) {
+        const x = sgn * (0.17 + c * 0.09 + (r % 2) * 0.03);
+        const y = -0.4 + r * 0.1;
+        wires.push(add(x, y, sgn < 0 ? 2 : 3));
+      }
+    }
+  }
+
+  // nonuniform grid of the air domain, denser near the core
+  const G = 13;
+  const g = (u) => Math.sign(u) * Math.pow(Math.abs(u), 1.45) * 0.96;
+  const gridStart = slots.length / 2;
+  for (let j = 0; j < G; j++) {
+    for (let i = 0; i < G; i++) add(g(-1 + (2 * i) / (G - 1)), g(-1 + (2 * j) / (G - 1)) * 0.94, 5);
+  }
+  for (let j = 0; j < G; j++) {
+    for (let i = 0; i < G; i++) {
+      const k = gridStart + j * G + i;
+      if (i + 1 < G) gridEdges.push(k, k + 1);
+      if (j + 1 < G) gridEdges.push(k, k + G);
+    }
+  }
+
+  // flux loops: rounded rectangles through the centre leg, the yokes and an
+  // outer leg; nested from the window edge (s ~ 0) to the core skin (s ~ 1)
+  const loops = [];
+  const nFlux = 7;
+  for (const sgn of [-1, 1]) {
+    for (let k = 0; k < nFlux; k++) {
+      const s = 0.1 + (0.8 * k) / (nFlux - 1);
+      const xc = sgn * (core.wx0 * (1 - s)) + sgn * 0.004;
+      const xo = sgn * (core.wx1 + (core.ox - core.wx1) * s);
+      const yt = -(core.wy + (core.oy - core.wy) * s);
+      const yb = -yt;
+      loops.push({ kind: 0, sgn, poly: roundedRect(Math.min(xc, xo), yt, Math.max(xc, xo), yb, 0.05 + 0.05 * s, sgn) });
+    }
+    // leakage: two loops around each winding bundle, inside the window
+    for (const m of [0.55, 0.85]) {
+      const cx = sgn * 0.26, rx = 0.13 * m + 0.02, ry = 0.47 * m;
+      const n = 64, pts = [];
+      for (let q = 0; q < n; q++) {
+        const th = (2 * Math.PI * q) / n * -sgn;
+        pts.push([cx + rx * Math.cos(th), ry * Math.sin(th)]);
+      }
+      loops.push({ kind: 1, sgn, poly: pts });
+    }
+  }
+  const lengths = loops.map((l) => polyLength(l.poly));
+  const totalLen = lengths.reduce((a, b) => a + b, 0);
+  const left = Math.max(200, budget - slots.length / 2);
+  const h = totalLen / left;
+  loops.forEach((l, li) => {
+    const n = Math.max(16, Math.round(lengths[li] / h));
+    const pts = resample(l.poly, n);
+    const start = slots.length / 2;
+    pts.forEach(([x, y], q) => add(x, y, l.kind, q / n));
+    for (let q = 0; q < n; q++) fieldEdges.push(start + q, start + ((q + 1) % n), (q / n) * 2.5 + rand() * 0.02);
+  });
+
+  return {
+    slots: Float32Array.from(slots),
+    role: Uint8Array.from(role),
+    along: Float32Array.from(along),
+    fieldEdges: Float32Array.from(fieldEdges),
+    coreEdges: Uint32Array.from(coreEdges),
+    gridEdges: Uint32Array.from(gridEdges),
+    wires,
+    gridStep: 0.075,
+  };
+}
+
+function roundedRect(x0, y0, x1, y1, r, sgn) {
+  // traced so that flux rises through the centre leg on both halves
+  const pts = [];
+  const arc = (cx, cy, a0, a1) => { for (let k = 0; k <= 6; k++) { const a = a0 + ((a1 - a0) * k) / 6; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } };
+  const P = Math.PI;
+  arc(x1 - r, y0 + r, -P / 2, 0);
+  arc(x1 - r, y1 - r, 0, P / 2);
+  arc(x0 + r, y1 - r, P / 2, P);
+  arc(x0 + r, y0 + r, P, 1.5 * P);
+  // clockwise on screen goes up the left edge; the left family must rise on its right edge
+  return sgn < 0 ? pts.reverse() : pts;
+}
+
+function polyLength(p) {
+  let L = 0;
+  for (let k = 0; k < p.length; k++) { const a = p[k], b = p[(k + 1) % p.length]; L += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  return L;
+}
+
+function resample(p, n) {
+  const L = polyLength(p);
+  const out = [];
+  let k = 0, acc = 0;
+  for (let q = 0; q < n; q++) {
+    const target = (q * L) / n;
+    for (;;) {
+      const a = p[k % p.length], b = p[(k + 1) % p.length];
+      const seg = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (acc + seg >= target || k > 4 * p.length) {
+        const t = seg > 0 ? (target - acc) / seg : 0;
+        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+        break;
+      }
+      acc += seg; k++;
+    }
+  }
+  return out;
+}
