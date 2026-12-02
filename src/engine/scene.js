@@ -5,11 +5,11 @@ import { hilbertIndex } from '../lib/hilbert.js';
 import { clamp, easings, smoothstep, easeInOutCubic } from '../lib/ease.js';
 import {
   buildWood, buildCrack, crackFrame, buildGrains, buildLight, spectrumHeight,
-  buildArch, buildLaws, buildSphere, buildCareer,
+  buildArch, buildLaws, buildSphere, buildCareer, buildFields,
 } from './layouts.js';
 
-export const G = { WOOD: 0, FLOW: 1, GRAIN: 2, RING: 3, ARCH: 4, NN: 5, CURVE: 6, SPHERE: 7, CAREER: 8, NNIO: 9 };
-export const NG = 10;
+export const G = { WOOD: 0, FLOW: 1, GRAIN: 2, RING: 3, ARCH: 4, NN: 5, CURVE: 6, SPHERE: 7, CAREER: 8, NNIO: 9, FIELD: 10, CORE: 11, GRID: 12 };
+export const NG = 13;
 export const TEXW = 256;
 
 const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
@@ -20,6 +20,7 @@ const C = {
   bone: hex('#f2ece2'), aqua: hex('#53d8ca'), teal: hex('#1d5b57'), xray: hex('#8db8ff'),
   white: hex('#ffffff'), lilac: hex('#cdb6ff'), gold: hex('#ffd27c'), paper: hex('#fff1cf'),
   grey: hex('#7c808a'), warm: hex('#ffe2a8'),
+  volt: hex('#b9f27c'), copper: hex('#ff9f5a'), steel: hex('#9aa3ad'), mint: hex('#e6ffd0'),
 };
 
 export function stageFor(kind, W, H) {
@@ -101,6 +102,7 @@ export class LatticeScene {
     this.buildLightState(rand, mobile);
     this.buildArchState(rand, mobile);
     this.buildLawsState(rand);
+    this.buildFieldsState(rand, mobile);
     this.buildAskState(rand, mobile);
     this.buildCareerState(rand, mobile);
     this.finalizeEdges();
@@ -555,6 +557,63 @@ export class LatticeScene {
         const i = curve[k];
         s.dglow[i] = d < 6 ? (1 - d / 6) * 1.4 : 0;
         s.dsize[i] = s.size[i] + (d < 6 ? (1 - d / 6) * 2 : 0);
+      }
+    };
+  }
+
+  // ------------------------------------------------------------ fields
+  buildFieldsState(rand, mobile) {
+    const { N } = this;
+    const st = this.newState('fields', { tint: '#0b120a', accent: '#b9f27c' });
+    const F = buildFields(rand, Math.min(N, mobile ? 1000 : 1700));
+    const { nodeOfSlot } = this.assign(st, F.slots, 'hilbert');
+    const n = F.role.length;
+    // role: 0 flux, 1 leakage, 2 winding +, 3 winding -, 4 core, 5 grid
+    const look = [
+      [0.9, 1.5, C.volt], [0.5, 1.2, mix3(C.volt, C.grey, 0.4)], [1, 3.4, C.copper], [1, 3.4, mix3(C.copper, C.ember, 0.35)],
+      [0.7, 1.3, C.steel], [0.3, 1.1, C.grey],
+    ];
+    for (let j = 0; j < n; j++) {
+      const i = nodeOfSlot[j];
+      const [a, sz, c] = look[F.role[j]];
+      st.alpha[i] = a; st.size[i] = sz; st.color.set(c, 3 * i);
+      const x = F.slots[2 * j], y = F.slots[2 * j + 1];
+      st.delay[i] = F.role[j] === 5 ? 0 : F.role[j] === 4 ? 0.15 : clamp(Math.hypot(x, y) / 1.1) * 0.85;
+    }
+    st.groups[G.FIELD] = 0.85;
+    st.pulse[G.FIELD] = 0.9;
+    st.speed[G.FIELD] = 0.32;
+    st.groups[G.CORE] = 0.55;
+    st.groups[G.GRID] = 0.12;
+    const fe = F.fieldEdges;
+    const fl = [];
+    for (let k = 0; k < fe.length; k += 3) fl.push(fe[k], fe[k + 1], fe[k + 2]);
+    this.addEdges(G.FIELD, fl, nodeOfSlot, { stride: 3, param: (k, a, b, ph) => [ph, 1] });
+    this.addEdges(G.CORE, F.coreEdges, nodeOfSlot);
+    this.addEdges(G.GRID, F.gridEdges, nodeOfSlot);
+    this.dynamic(st);
+    const lines = [];
+    for (let j = 0; j < n; j++) if (F.role[j] <= 1) lines.push(j);
+    const h = F.gridStep;
+    st.live = (s, ctx) => {
+      // AC excitation: flux breathes with the drive current
+      const drive = Math.cos(ctx.t * 1.1);
+      const amp = Math.abs(drive);
+      // scrolling through the chapter, a coarse voxel prediction resolves into the full field
+      const q = 1 - easeInOutCubic(clamp(ctx.sub * 1.35));
+      for (const j of lines) {
+        const i = nodeOfSlot[j];
+        const x = F.slots[2 * j], y = F.slots[2 * j + 1];
+        const sx = (Math.round(x / h) + 0.5) * h - h * 0.5, sy = (Math.round(y / h) + 0.5) * h - h * 0.5;
+        s.pos[2 * i] = x + (sx - x) * q;
+        s.pos[2 * i + 1] = y + (sy - y) * q;
+        s.dalpha[i] = s.alpha[i] * (0.4 + 0.6 * amp);
+        s.dglow[i] = F.role[j] === 0 ? 0.25 * amp * (1 - q) : 0;
+      }
+      for (const j of F.wires) {
+        const i = nodeOfSlot[j];
+        const sg = F.role[j] === 2 ? 1 : -1;
+        s.dglow[i] = 0.2 + 0.7 * Math.max(0, sg * drive);
       }
     };
   }

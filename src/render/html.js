@@ -6,6 +6,7 @@ import { publications, themes } from '../data/publications.js';
 import { path, projects, teaching, talks, patents } from '../data/path.js';
 import { starters } from '../data/prompts.js';
 import { ringspy } from '../data/software.js';
+import { techseed } from '../data/techseed.js';
 import { glyph } from './glyphs.js';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,6 +81,40 @@ function ringspyHTML() {
         <form method="dialog"><button class="icon-btn zoom__close" aria-label="Close">✕</button></form>
         <img alt="">
       </dialog>
+    </section>`;
+}
+
+function techseedHTML() {
+  const t = techseed;
+  const flow = t.flow
+    .map((f, i) => `<li class="ts__step${i === 3 ? ' ts__step--op' : ''}"><span class="ts__k">${esc(f.k)}</span><span class="ts__v">${esc(f.v)}</span></li>`)
+    .join('');
+  const projects = t.projects
+    .map(
+      (p, i) => `
+          <article class="ts__proj" data-reveal>
+            <p class="ts__num">0${i + 1}</p>
+            <h4 class="ts__ptitle">${esc(p.title)}</h4>
+            <ul>${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          </article>`,
+    )
+    .join('');
+  return `
+    <section class="soft ts" id="${t.id}" data-state="fields" data-accent="#b9f27c" aria-labelledby="h-${t.id}">
+      <div class="soft__inner ts__inner" data-no-indent>
+        <div class="soft__head">
+          <p class="soft__kicker" data-reveal>${esc(t.role)} · ${esc(t.since)}</p>
+          <h3 class="soft__title" id="h-${t.id}" data-reveal>${esc(t.name)}</h3>
+          <p class="ts__org" data-reveal>${esc(t.org)}</p>
+          <p class="soft__tagline" data-reveal>${esc(t.tagline)}</p>
+        </div>
+        <ol class="ts__flow" data-reveal aria-label="From design inputs to fields and back to design">${flow}</ol>
+        <p class="ts__lede" data-reveal>${esc(t.lede)}</p>
+        <div class="ts__projs">${projects}
+        </div>
+        <ul class="ts__tags" data-reveal>${t.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="ts__before" data-reveal>${esc(t.before)}</p>
+      </div>
     </section>`;
 }
 
@@ -219,7 +254,7 @@ function pathHTML() {
         <p class="section-lede" data-reveal>A career, read as growth rings: one ring for every year since 2012. Hover a step to find its ring.</p>
         <ol class="steps" data-no-indent>${items}</ol>
         <div class="minis">
-          <div class="mini" data-reveal><h3>Funded projects</h3><ul>${proj}</ul></div>
+          <div class="mini" data-reveal><h3>Projects</h3><ul>${proj}</ul></div>
           <div class="mini" data-reveal><h3>Teaching</h3><ul>${teach}</ul><h3>Talks</h3><ul>${tk}</ul><h3>Patents</h3><ul>${pt}</ul><h3>Tools</h3><ul>${profile.tools.map((t) => `<li><span class="mini__meta">${esc(t)}</span></li>`).join('')}</ul></div>
         </div>
       </div>
@@ -252,9 +287,10 @@ function contactHTML() {
 
 export function renderSections(html) {
   const before = chapters
-    .filter((c) => c.id !== 'ask')
+    .filter((c) => c.id !== 'ask' && c.id !== 'fields')
     .map((c) => chapterHTML(c) + (c.id === 'cells' ? ringspyHTML() : ''))
     .join('');
+  const fields = chapterHTML(chapters.find((c) => c.id === 'fields')) + techseedHTML();
   const ask = chapterHTML(chapters.find((c) => c.id === 'ask'));
   const rail = chapters
     .map((c) => `<li><a href="#${c.id}" data-rail="${c.id}"><span class="rail__tick"></span><span class="rail__label">${esc(c.title)}</span></a></li>`)
@@ -264,7 +300,7 @@ export function renderSections(html) {
     .replace('<!--HERO_SUB-->', esc(profile.hero.sub))
     .replace('<!--HERO_HINT-->', esc(profile.hero.hint))
     .replace('<!--RAIL-->', rail)
-    .replace('<!--CHAPTERS-->', before + labHTML() + ask)
+    .replace('<!--CHAPTERS-->', before + labHTML() + fields + ask)
     .replace('<!--PUBLICATIONS-->', publicationsHTML())
     .replace('<!--PATH-->', pathHTML())
     .replace('<!--CONTACT-->', contactHTML());

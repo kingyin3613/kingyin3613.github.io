@@ -2,7 +2,19 @@
 
 export const path = [
   {
-    from: 2024, to: null, years: '2024 – now',
+    from: 2026, to: null, years: '2026 – now',
+    role: 'AI Algorithm Scientist',
+    place: 'Beijing Techseed Technology Co., Ltd.',
+    detail: 'Neural-operator surrogates for 3D electromagnetic fields, and a finite-integration EM solver.',
+  },
+  {
+    from: 2026, to: 2026, years: '2026',
+    role: 'R&D Engineer',
+    place: 'Hitachi Energy, North Asia R&D Center',
+    detail: 'Eco-friendly 800 kV circuit breaker: pressure vessels, multibody dynamics, explicit FEM.',
+  },
+  {
+    from: 2024, to: 2026, years: '2024 – 2026',
     role: 'Research Associate',
     place: 'Department of Engineering, University of Cambridge',
     detail: 'Cambridge Solid Mechanics Group, with Vikram Deshpande.',
@@ -15,7 +27,7 @@ export const path = [
   },
   {
     from: 2018, to: 2023, years: '2018 – 2023',
-    role: 'Ph.D., Civil Engineering',
+    role: 'PhD in Theoretical and Applied Mechanics',
     place: 'Northwestern University',
     detail: 'Thesis: Discrete Modeling of Fracture and Flow in Porous Quasi-brittle Materials by Capturing the Internal Structure. Advisor Gianluca Cusatis; committee Zdeněk Bažant, Gianluca Cusatis, Eric Landis and John Rudnicki.',
   },
@@ -41,8 +53,29 @@ export const path = [
 
 export const projects = [
   {
+    title: 'Geometry-general electromagnetic surrogates and neural operators',
+    sponsor: 'Beijing Techseed Technology', years: '2026 – now',
+    points: [
+      'Neural operators (FNO, GINO) from geometry, materials and excitation to 3D magnetic fields of transformers and inductors.',
+      'Physics-consistency constraints and local field corrections; automated Maxwell simulation and training pipelines.',
+    ],
+  },
+  {
+    title: 'High-performance electromagnetic solver',
+    sponsor: 'Beijing Techseed Technology', years: '2026 – now',
+    points: ['3D finite-integration (FIT) solvers on nonuniform grids, integrated with AI surrogates.'],
+  },
+  {
+    title: 'Eco-friendly 800 kV circuit breaker',
+    sponsor: 'Hitachi Energy, North Asia R&D Center', years: '2026',
+    points: [
+      'Strength and load-capacity analyses of cast and welded aluminium pressure vessels; Adams multibody dynamics of drive trains.',
+      'Explicit FEM verification of bolt pretension and stress-wave propagation in multimaterial structures.',
+    ],
+  },
+  {
     title: 'Full-field measurement and property prediction of high-performance alloys via X-ray diffraction',
-    sponsor: 'DARPA, U.S. Department of Defense', years: '2024 – now',
+    sponsor: 'DARPA, U.S. Department of Defense', years: '2024 – 2026',
     points: [
       'In-situ, non-destructive full-field stress–strain measurement combining EDXRD and DIC.',
       'Recurrent neural operator framework that learns elastoplastic constitutive laws from noisy experimental data under realistic loading.',

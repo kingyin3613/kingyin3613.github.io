@@ -145,11 +145,11 @@ const raw = [
     id: 'thesis-2023',
     title: 'Discrete modeling of fracture and flow in porous quasi-brittle materials by capturing the internal structure',
     authors: 'H. Yin',
-    venue: 'Ph.D. thesis, Northwestern University',
+    venue: 'PhD thesis (Theoretical and Applied Mechanics), Northwestern University',
     year: 2023,
     theme: 'fracture',
     tags: ['thesis'],
-    summary: 'PhD thesis on discrete models of fracture and flow that capture the internal structure of porous quasi-brittle materials.',
+    summary: 'PhD thesis (PhD in Theoretical and Applied Mechanics, Northwestern University, 2023) on discrete models of fracture and flow that capture the internal structure of porous quasi-brittle materials.',
   },
   {
     id: 'homogenization-2022',
