@@ -20,7 +20,7 @@ export const chapters = [
       { text: 'Two Chinese patents: a ballast cover plate and an asphalt water-damage tester' },
     ],
     summary:
-      'Undergraduate (China Agricultural University, 2012–2016) and M.S. (UIUC, 2016–2018) work on railway infrastructure: discrete element modelling of ballast (direct shear tests, single-tie push tests, ballast flight risk) and a 2017 study for New York City Transit and WSP on bolt-hole arrangements in 116RE bolted rail joints, with dynamic fatigue analysis under varying train speeds verified by strain measurements around bolt holes under cyclic loading.',
+      'Undergraduate (China Agricultural University, 2012–2016) and M.S. in Civil Engineering & Computational Science and Engineering (UIUC, 2016–2018) work on railway infrastructure: discrete element modelling of ballast (direct shear tests, single-tie push tests, ballast flight risk) and a 2017 study for New York City Transit and WSP on bolt-hole arrangements in 116RE bolted rail joints, with dynamic fatigue analysis under varying train speeds verified by strain measurements around bolt holes under cyclic loading.',
     scene: 'The lattice falls apart into angular ballast stones that settle into a heap under a sleeper.',
   },
   {

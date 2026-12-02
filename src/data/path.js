@@ -21,7 +21,7 @@ export const path = [
   },
   {
     from: 2016, to: 2018, years: '2016 – 2018',
-    role: 'M.S., Civil Engineering',
+    role: 'M.S. in Civil Engineering & Computational Science and Engineering',
     place: 'University of Illinois Urbana-Champaign',
     detail: 'Rail infrastructure mechanics, including a study of bolted rail joints for New York City Transit and WSP.',
   },

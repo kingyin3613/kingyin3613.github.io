@@ -33,26 +33,11 @@ export const ringspy = {
   figures: [
     {
       src: '/img/ringspy/ringspy-2d.webp',
-      full: '/img/ringspy/ringspy-2d-full.webp',
       width: 972,
       height: 744,
       light: true,
       alt: 'Previews of four generated cross-sections: a softwood cube coloured by growth ring, a ring-porous hardwood with vessels and rays, an eccentric reaction-wood section, and a honeycomb clipped by a hexagon.',
       caption: '2D previews: softwood, ring-porous hardwood, reaction wood, honeycomb',
-    },
-    {
-      src: '/img/ringspy/ringspy-3d.webp',
-      width: 1818,
-      height: 508,
-      alt: 'Three 3D meshes rendered in ParaView: a wood cube coloured by connector width, a hardwood with vessels and rays, and a tapered, spiral-grained specimen coloured by growth ring.',
-      caption: '3D meshes in ParaView: wood cube, hardwood, spiral grain',
-    },
-    {
-      src: '/img/ringspy/ringspy-ct.webp',
-      width: 1600,
-      height: 738,
-      alt: 'Reconstruction from a CT scan: the cell corners and walls found in a cross-section, and the cells followed through the volume.',
-      caption: 'Cells reconstructed from a CT scan',
     },
   ],
   summary:
