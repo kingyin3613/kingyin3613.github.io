@@ -236,15 +236,6 @@ const raw = [
     summary: 'Discrete element analysis of ballast direct shear tests under different normal stresses.',
   },
   {
-    id: 'edxrd-prep',
-    title: 'Democratisation of lab-based energy dispersive X-ray diffraction for enhancing measured datasets for mechanical properties',
-    authors: 'B. Amir, H. Yin, R. Wu, Z. Meng, T. Dennis, V. Gandhi, A. J. D. Shaikeea, B. Liu, V. Deshpande',
-    venue: 'In preparation',
-    year: null,
-    theme: 'light',
-    summary: 'Making lab-based energy-dispersive X-ray diffraction widely usable to enrich measured datasets of mechanical properties.',
-  },
-  {
     id: 'cbl-prep',
     title: 'Connector–beam lattice model for wood: from micromorphology simulation to macroscopic behaviors prediction',
     authors: 'H. Yin, E. Landis, G. Cusatis',

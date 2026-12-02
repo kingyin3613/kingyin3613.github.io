@@ -100,11 +100,10 @@ export const chapters = [
     ],
     notes: [
       { text: 'Full-field EDXRD + DIC measurement, funded by DARPA' },
-      { text: 'Democratising lab-based X-ray diffraction', ref: 'edxrd-prep' },
       { text: 'Contact loss in all-solid-state Li-ion batteries', ref: 'joule-2026' },
     ],
     summary:
-      'At Cambridge (Research Associate, July 2024 – June 2026) on a DARPA-funded project, Hao developed an in-situ, non-destructive full-field stress–strain measurement framework combining energy-dispersive X-ray diffraction (EDXRD) with digital image correlation (DIC), and characterised additively manufactured Ti-6Al-4V, rolled Ti-6Al-4V, Ti-6242 and Al 7075. Related: democratising lab-based EDXRD (in preparation) and contact loss in all-solid-state Li-ion batteries via deposition of impurities (Joule 2026).',
+      'At Cambridge (Research Associate, July 2024 – June 2026) on a DARPA-funded project, Hao developed an in-situ, non-destructive full-field stress–strain measurement framework combining energy-dispersive X-ray diffraction (EDXRD) with digital image correlation (DIC), and characterised additively manufactured Ti-6Al-4V, rolled Ti-6Al-4V, Ti-6242 and Al 7075. Related: contact loss in all-solid-state Li-ion batteries via deposition of impurities (Joule 2026).',
     scene: 'The lattice becomes Debye–Scherrer diffraction rings of titanium; as strain grows the rings stretch into ellipses and the energy spectrum shifts.',
   },
   {
