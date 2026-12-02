@@ -23,7 +23,7 @@ initLab({ reduced });
 initPublications();
 initPath({ lattice });
 initContact();
-initSoftware({ reduced });
+initSoftware();
 const guide = initGuide({ lattice, scroll });
 initLens({ guide });
 

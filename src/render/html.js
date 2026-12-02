@@ -34,17 +34,6 @@ function chapterHTML(c) {
 function ringspyHTML() {
   const r = ringspy;
   const ext = (h) => (h.startsWith('http') ? ' target="_blank" rel="noopener"' : '');
-  const figs = r.figures
-    .map(
-      (f) => `
-            <figure class="soft__fig${f.light ? ' soft__fig--light' : ''}">
-              <a href="${f.full || f.src}" data-zoom aria-label="Enlarge: ${esc(f.caption)}">
-                <img src="${f.src}" width="${f.width}" height="${f.height}" alt="${esc(f.alt)}" loading="lazy" decoding="async">
-              </a>
-              <figcaption>${esc(f.caption)}</figcaption>
-            </figure>`,
-    )
-    .join('');
   const install = r.install
     .map(
       (i) => `
@@ -61,10 +50,7 @@ function ringspyHTML() {
         </div>
         <div class="soft__grid">
           <div class="soft__media" data-reveal>
-            <video class="soft__video" data-soft-video muted loop playsinline preload="none" poster="${r.video.poster}" width="800" height="450" aria-label="${esc(r.video.alt)}">
-              <source src="${r.video.mp4}" type="video/mp4">
-            </video>
-            <button type="button" class="soft__play" data-soft-play aria-label="Pause the animation" hidden>Pause</button>
+            <img class="soft__video" src="${r.hero.src}" width="${r.hero.width}" height="${r.hero.height}" alt="${esc(r.hero.alt)}" loading="lazy" decoding="async">
           </div>
           <div class="soft__text">
             <p data-reveal>${esc(r.lede)}</p>
@@ -74,13 +60,7 @@ function ringspyHTML() {
             <ul class="soft__links" data-reveal>${r.links.map((l) => `<li><a href="${l.href}"${ext(l.href)}>${esc(l.label)}</a></li>`).join('')}</ul>
           </div>
         </div>
-        <div class="soft__figs" data-reveal>${figs}
-        </div>
       </div>
-      <dialog class="zoom" data-zoom-dialog aria-label="Enlarged figure">
-        <form method="dialog"><button class="icon-btn zoom__close" aria-label="Close">✕</button></form>
-        <img alt="">
-      </dialog>
     </section>`;
 }
 
